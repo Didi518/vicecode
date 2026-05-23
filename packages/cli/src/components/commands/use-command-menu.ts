@@ -2,6 +2,8 @@ import { useKeyboard } from '@opentui/react';
 import type { ScrollBoxRenderable } from '@opentui/core';
 import { useMemo, useRef, useState, type RefObject } from 'react';
 
+import { useKeyboardLayer } from '../../providers/keyboard-layer';
+
 import type { Command } from './types';
 import { getFilteredCommands } from './filter-commands';
 
@@ -16,10 +18,11 @@ type UseCommandMenuReturn = {
 };
 
 export function useCommandMenu(): UseCommandMenuReturn {
+  const scrollRef = useRef<ScrollBoxRenderable>(null);
+  const { isTopLayer, pop, push } = useKeyboardLayer();
   const [textValue, setTextValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showCommandMenu, setShowCommandMenu] = useState(false);
-  const scrollRef = useRef<ScrollBoxRenderable>(null);
 
   const commandQuery =
     showCommandMenu && textValue.startsWith('/') ? textValue.slice(1) : '';
@@ -28,6 +31,11 @@ export function useCommandMenu(): UseCommandMenuReturn {
     () => getFilteredCommands(commandQuery),
     [commandQuery],
   );
+
+  const close = () => {
+    setShowCommandMenu(false);
+    pop('command');
+  };
 
   const handleContentChange = (text: string) => {
     setTextValue(text);
@@ -41,26 +49,30 @@ export function useCommandMenu(): UseCommandMenuReturn {
     const prefix = text.startsWith('/') ? text.slice(1) : null;
     if (prefix !== null && !prefix.includes(' ')) {
       setShowCommandMenu(true);
+      push('command', () => {
+        close();
+        return true;
+      });
     } else {
-      setShowCommandMenu(false);
+      close();
     }
   };
 
   const resolveCommand = (index: number): Command | undefined => {
     const command = filteredCommands[index];
     if (command) {
-      setShowCommandMenu(false);
+      close();
     }
 
     return command;
   };
 
   useKeyboard((key) => {
-    if (!showCommandMenu) return;
+    if (!showCommandMenu || !isTopLayer('command')) return;
 
     if (key.name === 'escape') {
       key.preventDefault();
-      setShowCommandMenu(false);
+      close();
     } else if (key.name === 'up') {
       key.preventDefault();
       setSelectedIndex((i: number) => {
