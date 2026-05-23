@@ -80,7 +80,7 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
         textarea.insertText(command.value + ' ');
       }
     },
-    [renderer, toast],
+    [dialog, renderer, toast],
   );
 
   const handleCommandExecute = useCallback(
