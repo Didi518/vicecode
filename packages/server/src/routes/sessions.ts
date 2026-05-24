@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 // import { HTTPException } from 'hono/http-exception';
 
-import { db } from '@nightcode/database';
+import { db } from '@nightcode/database/client';
 import { findSupportedChatModel } from '@nightcode/shared';
 import { MessageStatus, Mode, Role } from '@nightcode/database/enums';
 
