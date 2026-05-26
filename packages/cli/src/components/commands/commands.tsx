@@ -1,4 +1,11 @@
-import { ThemeDialogContent } from '../dialogs';
+import { SUPPORTED_CHAT_MODELS } from '@nightcode/shared';
+
+import {
+  AgentsDialogContent,
+  ModelsDialogContent,
+  SessionsDialogContent,
+  ThemeDialogContent
+} from '../dialogs';
 
 import type { Command } from './types';
 
@@ -8,8 +15,8 @@ export const COMMANDS: Command[] = [
     description: 'Commencer une conversation',
     value: '/nouveau',
     action: (ctx) => {
-      ctx.toast.show({ message: 'Commencer une nouvelle conversation...' });
-    },
+      ctx.navigate('/');
+    }
   },
   {
     name: 'agents',
@@ -18,9 +25,9 @@ export const COMMANDS: Command[] = [
     action: (ctx) => {
       ctx.dialog.open({
         title: 'Sélectionner un agent',
-        children: <text>Liste des agents en cours de récupération...</text>,
+        children: <AgentsDialogContent currentMode={ctx.mode} onSelectMode={ctx.setMode} />
       });
-    },
+    }
   },
   {
     name: 'models',
@@ -29,19 +36,25 @@ export const COMMANDS: Command[] = [
     action: (ctx) => {
       ctx.dialog.open({
         title: 'Sélectionner un modèle',
-        children: <text>Liste des modèles en cours de récupération...</text>,
+        children: (
+          <ModelsDialogContent
+            models={SUPPORTED_CHAT_MODELS.map((model) => model.id)}
+            onSelectModel={ctx.setModel}
+          />
+        )
       });
-    },
+    }
   },
   {
     name: 'sessions',
     description: 'Voir les conversations précédentes',
     value: '/sessions',
     action: (ctx) => {
-      ctx.toast.show({
-        message: 'Chargement des conversations précédentes...',
+      ctx.dialog.open({
+        title: 'Sessions',
+        children: <SessionsDialogContent />
       });
-    },
+    }
   },
   {
     name: 'theme',
@@ -50,9 +63,9 @@ export const COMMANDS: Command[] = [
     action: (ctx) => {
       ctx.dialog.open({
         title: 'Sélectionner un thème',
-        children: <ThemeDialogContent />,
-      })
-    },
+        children: <ThemeDialogContent />
+      });
+    }
   },
   {
     name: 'connexion',
@@ -60,7 +73,7 @@ export const COMMANDS: Command[] = [
     value: '/connexion',
     action: (ctx) => {
       ctx.toast.show({ message: 'Ouvrir un navigateur pour se connecter...' });
-    },
+    }
   },
   {
     name: 'déconnexion',
@@ -68,7 +81,7 @@ export const COMMANDS: Command[] = [
     value: '/deconnexion',
     action: (ctx) => {
       ctx.toast.show({ variant: 'success', message: 'Vous êtes déconnecté' });
-    },
+    }
   },
   {
     name: 'upgrade',
@@ -76,7 +89,7 @@ export const COMMANDS: Command[] = [
     value: '/upgrade',
     action: (ctx) => {
       ctx.toast.show({ message: 'Ouvrir le portail de mise à niveau...' });
-    },
+    }
   },
   {
     name: 'usage',
@@ -84,7 +97,7 @@ export const COMMANDS: Command[] = [
     value: '/usage',
     action: (ctx) => {
       ctx.toast.show({ message: 'Voir le portail de facturation...' });
-    },
+    }
   },
   {
     name: 'quitter',
@@ -92,6 +105,6 @@ export const COMMANDS: Command[] = [
     value: '/quitter',
     action: (ctx) => {
       ctx.exit();
-    },
-  },
+    }
+  }
 ];
