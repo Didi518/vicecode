@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { TextAttributes } from '@opentui/core';
 
-import { InputBar } from './input-bar';
+import { usePromptConfig } from '../providers/prompt';
+
 import { Spinner } from './spinner';
+import { InputBar } from './input-bar';
 
 type Props = {
   children?: ReactNode;
@@ -19,6 +21,8 @@ export function SessionShell({
   loading = false,
   interruptible = false
 }: Props) {
+  const { mode } = usePromptConfig();
+
   return (
     <box
       flexDirection="column"
@@ -46,7 +50,7 @@ export function SessionShell({
       >
         <box flexDirection="row" alignItems="center" gap={2}>
           <>
-            {loading ? <Spinner /> : null}
+            {loading ? <Spinner mode={mode} /> : null}
             {interruptible ? <text>esc pour interrompre</text> : null}
           </>
         </box>

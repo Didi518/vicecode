@@ -1,10 +1,14 @@
-import { useRenderer } from '@opentui/react';
-import { useCallback, useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router';
+import { useCallback, useEffect, useRef } from 'react';
+import { useKeyboard, useRenderer } from '@opentui/react';
 import type { KeyBinding, TextareaRenderable } from '@opentui/core';
+
+import { Mode } from '@nightcode/database/enums';
 
 import { useToast } from '../providers/toast';
 import { useTheme } from '../providers/theme';
 import { useDialog } from '../providers/dialog';
+import { usePromptConfig } from '../providers/prompt';
 import { useKeyboardLayer } from '../providers/keyboard-layer';
 
 import { EmptyBorder } from './border';
@@ -22,17 +26,19 @@ export const TEXTAREA_KEY_BINDINGS: KeyBinding[] = [
   { name: 'return', action: 'submit' },
   { name: 'enter', action: 'submit' },
   { name: 'return', shift: true, action: 'newline' },
-  { name: 'enter', shift: true, action: 'newline' },
+  { name: 'enter', shift: true, action: 'newline' }
 ];
 
 export function InputBar({ onSubmit, disabled = false }: Props) {
   const toast = useToast();
   const dialog = useDialog();
   const { colors } = useTheme();
+  const navigate = useNavigate();
   const renderer = useRenderer();
   const onSubmitRef = useRef<() => void>(() => {});
   const textareaRef = useRef<TextareaRenderable>(null);
   const { isTopLayer, setResponder } = useKeyboardLayer();
+  const { mode, toggleMode, setMode, setModel } = usePromptConfig();
   const {
     showCommandMenu,
     commandQuery,
@@ -40,7 +46,7 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
     scrollRef,
     handleContentChange,
     resolveCommand,
-    setSelectedIndex,
+    setSelectedIndex
   } = useCommandMenu();
 
   const handleTextareaChange = useCallback(() => {
@@ -75,12 +81,16 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
           exit: () => renderer.destroy(),
           toast,
           dialog,
+          navigate,
+          mode,
+          setMode,
+          setModel
         });
       } else {
         textarea.insertText(command.value + ' ');
       }
     },
-    [dialog, renderer, toast],
+    [dialog, mode, navigate, setMode, setModel, renderer, toast]
   );
 
   const handleCommandExecute = useCallback(
@@ -88,7 +98,7 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
       const command = resolveCommand(index);
       handleCommand(command);
     },
-    [handleCommand, resolveCommand],
+    [handleCommand, resolveCommand]
   );
 
   useEffect(() => {
@@ -111,6 +121,15 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
     handleSubmit();
   };
 
+  useKeyboard((key) => {
+    if (disabled) return;
+    if (!isTopLayer('base')) return;
+    if (key.name === 'tab') {
+      key.preventDefault();
+      toggleMode();
+    }
+  });
+
   useEffect(() => {
     setResponder('base', () => {
       if (disabled) return false;
@@ -130,11 +149,11 @@ export function InputBar({ onSubmit, disabled = false }: Props) {
     <box width="100%" alignItems="center">
       <box
         border={['left']}
-        borderColor={colors.primary}
+        borderColor={mode === Mode.BUILD ? colors.primary : colors.planMode}
         customBorderChars={{
           ...EmptyBorder,
           vertical: '│',
-          bottomLeft: '└',
+          bottomLeft: '└'
         }}
         width="100%"
       >
