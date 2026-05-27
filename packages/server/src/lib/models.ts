@@ -1,6 +1,7 @@
 import type { LanguageModel } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { anthropic } from '@ai-sdk/anthropic';
+import type { ProviderOptions } from '@ai-sdk/provider-utils';
 
 import {
   findSupportedChatModel,
@@ -16,6 +17,35 @@ type ResolvedModel = {
   model: LanguageModel;
   provider: SupportedProvider;
   modelId: SupportedChatModelId;
+  providerOptions?: ProviderOptions;
+};
+
+const ANTHROPIC_PROVIDER_OPTIONS: Partial<Record<AnthropicModelId, ProviderOptions>> = {
+  'claude-opus-4-6': {
+    anthropic: {
+      thinking: {
+        type: 'enabled',
+        budgetTokens: 10000
+      }
+    }
+  },
+  'claude-sonnet-4-6': {
+    anthropic: {
+      thinking: {
+        type: 'enabled',
+        budgetTokens: 10000
+      }
+    }
+  }
+};
+
+const OPENAI_PROVIDER_OPTIONS: Partial<Record<OpenAIModelId, ProviderOptions>> = {
+  'gpt-5.4': {
+    openai: {
+      reasoningEffort: 'medium',
+      reasoningSummary: 'detailed'
+    }
+  }
 };
 
 function assertUnsupportedProvider(provider: never): never {
@@ -26,7 +56,8 @@ function resolveAnthropicModel(modelId: AnthropicModelId): ResolvedModel {
   return {
     model: anthropic(modelId),
     provider: 'anthropic',
-    modelId
+    modelId,
+    providerOptions: ANTHROPIC_PROVIDER_OPTIONS[modelId]
   };
 }
 
@@ -34,7 +65,8 @@ function resolveOpenAIModel(modelId: OpenAIModelId): ResolvedModel {
   return {
     model: openai(modelId),
     provider: 'openai',
-    modelId
+    modelId,
+    providerOptions: OPENAI_PROVIDER_OPTIONS[modelId]
   };
 }
 
