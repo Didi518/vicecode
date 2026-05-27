@@ -3,6 +3,9 @@ import { sentry } from '@sentry/hono/bun';
 import * as Sentry from '@sentry/hono/bun';
 import { HTTPException } from 'hono/http-exception';
 
+import { requireAuth } from './middlewares/require-auth';
+
+import auth from './routes/auth';
 import chat from './routes/chat';
 import sessions from './routes/sessions';
 
@@ -53,7 +56,10 @@ app.onError((error, c) => {
   return c.json({ error: 'Internal Server Error' }, 500);
 });
 
-const routes = app.route('/sessions', sessions).route('/chat', chat);
+app.use('/sessions/*', requireAuth);
+app.use('/chat/*', requireAuth);
+
+const routes = app.route('/auth', auth).route('/sessions', sessions).route('/chat', chat);
 
 export type AppType = typeof routes;
 
