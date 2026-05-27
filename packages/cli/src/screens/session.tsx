@@ -1,21 +1,18 @@
 import { z } from 'zod';
 import prettyMs from 'pretty-ms';
 import { useKeyboard } from '@opentui/react';
+import { useEffect, useMemo, useState } from 'react';
 import type { InferResponseType } from 'hono/client';
-import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { MessageStatus } from '@nightcode/database/enums';
-import {
-  DEFAULT_CHAT_MODEL_ID,
-  findSupportedChatModel,
-  type SupportedChatModelId
-} from '@nightcode/shared';
+import { messagePartsSchema, type SupportedChatModelId } from '@nightcode/shared';
 
 import { useChat } from '../hooks/use-chat';
 import { useToast } from '../providers/toast';
 import { apiClient } from '../lib/api-client';
 import { getErrorMessage } from '../lib/http-errors';
+import { usePromptConfig } from '../providers/prompt';
 import { SessionShell } from '../components/session-shell';
 import { useKeyboardLayer } from '../providers/keyboard-layer';
 import type { Message, ClientMessagePart } from '../hooks/use-chat';
@@ -43,13 +40,20 @@ function mapDbMessages(dbMessages: SessionData['messages']): Message[] {
       };
     }
 
+    const parsedParts = m.parts == null ? null : messagePartsSchema.safeParse(m.parts);
+    const parts: ClientMessagePart[] = parsedParts?.success
+      ? parsedParts.data.map((p) =>
+          p.type === 'tool-call' ? { ...p, status: 'done' as const } : p
+        )
+      : [];
+
     return {
       id: m.id,
       role: 'assistant',
       content: m.content,
-      model: findSupportedChatModel(m.model)?.id ?? DEFAULT_CHAT_MODEL_ID,
+      model: m.model as SupportedChatModelId,
       mode: m.mode,
-      parts: [{ type: 'text', text: m.content }],
+      parts,
       ...(m.duration != null ? { duration: prettyMs(m.duration * 1000) } : {}),
       interrupted: m.status === MessageStatus.INTERRUPTED
     };
@@ -58,7 +62,7 @@ function mapDbMessages(dbMessages: SessionData['messages']): Message[] {
 
 function ChatMessage({ msg }: { msg: Message }) {
   if (msg.role === 'user') {
-    return <UserMessage message={msg.content} />;
+    return <UserMessage message={msg.content} mode={msg.mode} />;
   }
   if (msg.role === 'error') {
     return <ErrorMessage message={msg.content} />;
@@ -78,6 +82,7 @@ function ChatMessage({ msg }: { msg: Message }) {
 
 function SessionChat({ session }: { session: SessionData }) {
   const { isTopLayer } = useKeyboardLayer();
+  const { mode, model } = usePromptConfig();
   const initialMessages = useMemo(() => mapDbMessages(session.messages), [session.messages]);
   const { abort, interrupt, messages, streaming, submit } = useChat(session.id, initialMessages);
 
@@ -94,7 +99,7 @@ function SessionChat({ session }: { session: SessionData }) {
 
   return (
     <SessionShell
-      onSubmit={(text) => submit({ userText: text, mode: 'BUILD', model: DEFAULT_CHAT_MODEL_ID })}
+      onSubmit={(text) => submit({ userText: text, mode, model })}
       loading={streaming.status === 'streaming'}
       interruptible={streaming.status === 'streaming'}
     >
