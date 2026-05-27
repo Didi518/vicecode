@@ -1,5 +1,7 @@
 import { SUPPORTED_CHAT_MODELS } from '@nightcode/shared';
 
+import { clearAuth } from '../../lib/auth';
+import { performLogin } from '../../lib/oauth';
 import {
   AgentsDialogContent,
   ModelsDialogContent,
@@ -71,8 +73,18 @@ export const COMMANDS: Command[] = [
     name: 'connexion',
     description: "Se connecter à l'interface web",
     value: '/connexion',
-    action: (ctx) => {
+    action: async (ctx) => {
       ctx.toast.show({ message: 'Ouvrir un navigateur pour se connecter...' });
+
+      try {
+        await performLogin();
+        ctx.toast.show({ variant: 'success', message: 'Connexion réussie !' });
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Une erreur est survenue lors de la connexion';
+
+        ctx.toast.show({ variant: 'error', message });
+      }
     }
   },
   {
@@ -80,6 +92,7 @@ export const COMMANDS: Command[] = [
     description: "Se déconnecter de l'interface web",
     value: '/deconnexion',
     action: (ctx) => {
+      clearAuth();
       ctx.toast.show({ variant: 'success', message: 'Vous êtes déconnecté' });
     }
   },
