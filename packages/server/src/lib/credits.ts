@@ -28,7 +28,16 @@ function getTokenCount(usage: LanguageModelUsage): TokenCounts {
   const inputTokens = usage.inputTokens;
   const outputTokens = usage.outputTokens;
 
-  if (inputTokens == null || outputTokens == null) {
+  if (
+    inputTokens == null ||
+    outputTokens == null ||
+    !Number.isFinite(inputTokens) ||
+    !Number.isFinite(outputTokens) ||
+    !Number.isInteger(inputTokens) ||
+    !Number.isInteger(outputTokens) ||
+    inputTokens < 0 ||
+    outputTokens < 0
+  ) {
     throw new Error('Tokens manquants');
   }
 
