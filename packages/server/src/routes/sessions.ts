@@ -5,9 +5,11 @@ import { zValidator } from '@hono/zod-validator';
 // import { HTTPException } from 'hono/http-exception';
 
 import { db } from '@nightcode/database/client';
-import { findSupportedChatModel } from '@nightcode/shared';
+
+import { isSupportedChatModel } from '../lib/models';
+import type { AuthenticatedEnv } from '../middlewares/require-auth';
 import { MessageStatus, Mode, Role } from '@nightcode/database/enums';
-import type { AuthenticatedEnvironment } from '../middlewares/require-auth';
+import { requireCreditsBalance } from '../middlewares/require-credits-balance';
 
 const createSessionSchema = z.object({
   title: z.string(),
@@ -17,7 +19,7 @@ const createSessionSchema = z.object({
       role: z.enum(Role),
       content: z.string(),
       mode: z.enum(Mode),
-      model: z.string().refine((id) => !!findSupportedChatModel(id), 'Model non supporté')
+      model: z.string().refine((id) => isSupportedChatModel, 'Model non supporté')
     })
     .optional()
 });
@@ -33,7 +35,7 @@ const createSessionValidator = zValidator('json', createSessionSchema, (result, 
   }
 });
 
-const app = new Hono<AuthenticatedEnvironment>()
+const app = new Hono<AuthenticatedEnv>()
   .get('/', async (c) => {
     const userId = c.get('userId');
 
@@ -82,7 +84,7 @@ const app = new Hono<AuthenticatedEnvironment>()
 
     return c.json(session);
   })
-  .post('/', createSessionValidator, async (c) => {
+  .post('/', requireCreditsBalance, createSessionValidator, async (c) => {
     //MOCK: uncomment to simulate slow session loading
     // await new Promise((r) => setTimeout(r, 5000));
 
