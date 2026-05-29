@@ -58,8 +58,8 @@ export const SessionsDialogContent = () => {
 
   const handleSelect = useCallback(
     (session: Session) => {
-      close();
       navigate(`/sessions/${session.id}`);
+      close();
     },
     [close, navigate]
   );

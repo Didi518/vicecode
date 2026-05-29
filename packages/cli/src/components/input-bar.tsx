@@ -6,7 +6,7 @@ import { useKeyboard, useRenderer } from '@opentui/react';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { KeyBinding, ScrollBoxRenderable, TextareaRenderable } from '@opentui/core';
 
-import { Mode } from '@nightcode/database/enums';
+import { Mode } from '@nightcode/shared';
 
 import { useToast } from '../providers/toast';
 import { useTheme } from '../providers/theme';
