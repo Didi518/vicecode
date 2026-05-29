@@ -24,13 +24,9 @@ export function useCommandMenu(): UseCommandMenuReturn {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showCommandMenu, setShowCommandMenu] = useState(false);
 
-  const commandQuery =
-    showCommandMenu && textValue.startsWith('/') ? textValue.slice(1) : '';
+  const commandQuery = showCommandMenu && textValue.startsWith('/') ? textValue.slice(1) : '';
 
-  const filteredCommands = useMemo(
-    () => getFilteredCommands(commandQuery),
-    [commandQuery],
-  );
+  const filteredCommands = useMemo(() => getFilteredCommands(commandQuery), [commandQuery]);
 
   const close = () => {
     setShowCommandMenu(false);
@@ -111,6 +107,6 @@ export function useCommandMenu(): UseCommandMenuReturn {
     scrollRef,
     handleContentChange,
     resolveCommand,
-    setSelectedIndex,
+    setSelectedIndex
   };
 }

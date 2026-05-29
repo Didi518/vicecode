@@ -27,14 +27,14 @@ export const ThemeDialogContent = () => {
       setTheme(theme);
       dialog.close();
     },
-    [dialog, setTheme],
+    [dialog, setTheme]
   );
 
   const handleHighlight = useCallback(
     (theme: Theme) => {
       setTheme(theme);
     },
-    [setTheme],
+    [setTheme]
   );
 
   return (
@@ -42,9 +42,7 @@ export const ThemeDialogContent = () => {
       items={THEMES}
       onSelect={handleSelect}
       onHighlight={handleHighlight}
-      filterFn={(t, query) =>
-        t.name.toLowerCase().includes(query.toLowerCase())
-      }
+      filterFn={(t, query) => t.name.toLowerCase().includes(query.toLowerCase())}
       renderItem={(theme, isSelected) => (
         <text selectable={false} fg={isSelected ? 'black' : 'white'}>
           {theme.name === originalThemeRef.current.name

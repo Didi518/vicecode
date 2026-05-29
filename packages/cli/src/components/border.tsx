@@ -9,10 +9,10 @@ export const EmptyBorder = {
   topT: '',
   cross: '',
   leftT: '',
-  rightT: '',
+  rightT: ''
 };
 
 export const SplitBorderChars = {
   ...EmptyBorder,
-  vertical: '┃',
+  vertical: '┃'
 };

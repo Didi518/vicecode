@@ -1,13 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTerminalDimensions } from '@opentui/react';
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 
 import { useTheme } from '../theme';
 import { SplitBorderChars } from '../../components/border';
@@ -54,14 +47,14 @@ export function ToastProvider({ children }: ToastProviderProps) {
       setCurrentToast({
         ...options,
         variant: options.variant ?? 'info',
-        duration,
+        duration
       });
 
       timeoutHandleRef.current = setTimeout(() => {
         setCurrentToast(null);
       }, duration).unref();
     },
-    [clearCurrentTimeout],
+    [clearCurrentTimeout]
   );
 
   const value = useMemo(() => ({ show }), [show]);
@@ -89,7 +82,7 @@ function Toast({ currentToast }: ToastProps) {
   const variantColors: Record<ToastVariant, string> = {
     success: colors.success,
     error: colors.error,
-    info: colors.info,
+    info: colors.info
   };
 
   const borderColor = currentToast.variant
@@ -108,7 +101,7 @@ function Toast({ currentToast }: ToastProps) {
       paddingRight={2}
       paddingTop={1}
       paddingBottom={1}
-      backgroundColor={colors.surface }
+      backgroundColor={colors.surface}
       borderColor={borderColor}
       border={['left', 'right']}
       customBorderChars={SplitBorderChars}

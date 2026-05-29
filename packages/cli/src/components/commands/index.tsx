@@ -8,8 +8,7 @@ import { getFilteredCommands } from './filter-commands';
 
 const MAX_VISIBLE_ITEMS = 8;
 
-const COMMAND_COL_WIDTH =
-  Math.max(...COMMANDS.map((cmd) => cmd.name.length)) + 4;
+const COMMAND_COL_WIDTH = Math.max(...COMMANDS.map((cmd) => cmd.name.length)) + 4;
 
 type CommandMenuProps = {
   query: string;
@@ -24,7 +23,7 @@ export function CommandMenu({
   selectedIndex,
   scrollRef,
   onSelect,
-  onExecute,
+  onExecute
 }: CommandMenuProps) {
   const { colors } = useTheme();
   const filtered = getFilteredCommands(query);

@@ -1,13 +1,7 @@
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 
 import { DEFAULT_THEME, THEMES } from '../../theme';
 import type { ThemeColors, Theme } from '../../theme';
@@ -22,11 +16,9 @@ type ThemePreferences = {
 function getInitialTheme(): Theme {
   try {
     const preferences = JSON.parse(
-      readFileSync(THEME_PREFERENCES_PATH, 'utf-8'),
+      readFileSync(THEME_PREFERENCES_PATH, 'utf-8')
     ) as Partial<ThemePreferences>;
-    const savedTheme = THEMES.find(
-      (theme) => theme.name === preferences.themeName,
-    );
+    const savedTheme = THEMES.find((theme) => theme.name === preferences.themeName);
     return savedTheme || DEFAULT_THEME;
   } catch {
     return DEFAULT_THEME;
@@ -38,12 +30,8 @@ function persistTheme(theme: Theme) {
     mkdirSync(CONFIG_DIR, { recursive: true });
     writeFileSync(
       THEME_PREFERENCES_PATH,
-      JSON.stringify(
-        { themeName: theme.name } satisfies ThemePreferences,
-        null,
-        2,
-      ),
-      'utf-8',
+      JSON.stringify({ themeName: theme.name } satisfies ThemePreferences, null, 2),
+      'utf-8'
     );
   } catch {
     // ignore preference write fails => theme switching still ok for this session
@@ -79,9 +67,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   }, []);
 
   return (
-    <ThemeContext.Provider
-      value={{ colors: currentTheme.colors, currentTheme, setTheme }}
-    >
+    <ThemeContext.Provider value={{ colors: currentTheme.colors, currentTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

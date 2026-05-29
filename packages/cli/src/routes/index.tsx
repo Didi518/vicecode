@@ -12,7 +12,7 @@ export const router = createMemoryRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'sessions/new', element: <NewSession /> },
-      { path: 'sessions/:id', element: <Session /> },
-    ],
-  },
+      { path: 'sessions/:id', element: <Session /> }
+    ]
+  }
 ]);

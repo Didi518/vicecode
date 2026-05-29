@@ -10,6 +10,6 @@ function App() {
 
 const renderer = await createCliRenderer({
   targetFps: 60,
-  exitOnCtrlC: false,
+  exitOnCtrlC: false
 });
 createRoot(renderer).render(<App />);

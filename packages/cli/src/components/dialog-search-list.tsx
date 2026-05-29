@@ -1,10 +1,6 @@
 import { useKeyboard } from '@opentui/react';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import {
-  TextAttributes,
-  type InputRenderable,
-  type ScrollBoxRenderable,
-} from '@opentui/core';
+import { TextAttributes, type InputRenderable, type ScrollBoxRenderable } from '@opentui/core';
 
 import { useTheme } from '../providers/theme';
 import { useKeyboardLayer } from '../providers/keyboard-layer';
@@ -30,7 +26,7 @@ export function DialogSearchList<T>({
   renderItem,
   getKey,
   placeholder = 'Recherche...',
-  emptyText = 'Aucun résultat',
+  emptyText = 'Aucun résultat'
 }: DialogSearchListProps<T>) {
   const { colors } = useTheme();
   const { isTopLayer } = useKeyboardLayer();
@@ -50,9 +46,7 @@ export function DialogSearchList<T>({
     }
   }, []);
 
-  const filtered = searchValue
-    ? items.filter((item) => filterFn(item, searchValue))
-    : items;
+  const filtered = searchValue ? items.filter((item) => filterFn(item, searchValue)) : items;
 
   const visibleHeight = Math.min(filtered.length, MAX_VISIBLE_ITEMS);
 

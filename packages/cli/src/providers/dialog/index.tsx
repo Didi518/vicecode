@@ -18,9 +18,7 @@ const DialogContext = createContext<DialogContextValue | null>(null);
 export function useDialog(): DialogContextValue {
   const value = useContext(DialogContext);
   if (!value) {
-    throw new Error(
-      "useDialog doit être utilisé à l'intérieur d'un DialogProvider",
-    );
+    throw new Error("useDialog doit être utilisé à l'intérieur d'un DialogProvider");
   }
   return value;
 }
@@ -46,12 +44,12 @@ export function DialogProvider({ children }: DialogProviderProps) {
         return true;
       });
     },
-    [close, push],
+    [close, push]
   );
 
   const value: DialogContextValue = {
     open,
-    close,
+    close
   };
 
   return (

@@ -1,11 +1,5 @@
 import { useKeyboard, useRenderer } from '@opentui/react';
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useRef,
-  useState,
-} from 'react';
+import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 
 type Responder = () => boolean;
 
@@ -16,15 +10,9 @@ type KeyboardLayerContextValue = {
   setResponder: (id: string, responder: Responder | null) => void;
 };
 
-const KeyboardLayerContext = createContext<KeyboardLayerContextValue | null>(
-  null,
-);
+const KeyboardLayerContext = createContext<KeyboardLayerContextValue | null>(null);
 
-export function KeyboardLayerProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function KeyboardLayerProvider({ children }: { children: React.ReactNode }) {
   const [stack, setStack] = useState<string[]>(['base']);
   const stackRef = useRef(stack);
   stackRef.current = stack;
@@ -56,16 +44,13 @@ export function KeyboardLayerProvider({
     return current[current.length - 1] === id;
   }, []);
 
-  const setResponder = useCallback(
-    (id: string, responder: Responder | null) => {
-      if (responder) {
-        responders.current.set(id, responder);
-      } else {
-        responders.current.delete(id);
-      }
-    },
-    [],
-  );
+  const setResponder = useCallback((id: string, responder: Responder | null) => {
+    if (responder) {
+      responders.current.set(id, responder);
+    } else {
+      responders.current.delete(id);
+    }
+  }, []);
 
   useKeyboard((key) => {
     if (!key.ctrl || key.name !== 'c') return;
@@ -83,9 +68,7 @@ export function KeyboardLayerProvider({
   });
 
   return (
-    <KeyboardLayerContext.Provider
-      value={{ push, pop, isTopLayer, setResponder }}
-    >
+    <KeyboardLayerContext.Provider value={{ push, pop, isTopLayer, setResponder }}>
       {children}
     </KeyboardLayerContext.Provider>
   );
@@ -94,9 +77,7 @@ export function KeyboardLayerProvider({
 export function useKeyboardLayer() {
   const context = useContext(KeyboardLayerContext);
   if (!context) {
-    throw new Error(
-      'useKeyboardLayer doit être utilisé dans un KeyboardLayerProvider',
-    );
+    throw new Error('useKeyboardLayer doit être utilisé dans un KeyboardLayerProvider');
   }
 
   return context;

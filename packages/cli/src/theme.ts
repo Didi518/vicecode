@@ -33,8 +33,8 @@ export const THEMES: Theme[] = [
       surface: '#1A1A24',
       dialogSurface: '#0A0A10',
       thinkingBorder: '#34344A',
-      dimSeparator: '#4E4E66',
-    },
+      dimSeparator: '#4E4E66'
+    }
   },
   {
     name: 'Catppuccin Mocha',
@@ -50,8 +50,8 @@ export const THEMES: Theme[] = [
       surface: '#1E1E2E',
       dialogSurface: '#13131D',
       thinkingBorder: '#45475A',
-      dimSeparator: '#585B68',
-    },
+      dimSeparator: '#585B68'
+    }
   },
   {
     name: 'Dracula',
@@ -67,8 +67,8 @@ export const THEMES: Theme[] = [
       surface: '#343746',
       dialogSurface: '#21222C',
       thinkingBorder: '#6272A4',
-      dimSeparator: '#44475A',
-    },
+      dimSeparator: '#44475A'
+    }
   },
   {
     name: 'Monokai Pro',
@@ -84,8 +84,8 @@ export const THEMES: Theme[] = [
       surface: '#403E41',
       dialogSurface: '#221F22',
       thinkingBorder: '#5B595C',
-      dimSeparator: '#727072',
-    },
+      dimSeparator: '#727072'
+    }
   },
   {
     name: 'Tokyo Night',
@@ -101,8 +101,8 @@ export const THEMES: Theme[] = [
       surface: '#24283B',
       dialogSurface: '#16161E',
       thinkingBorder: '#3B4261',
-      dimSeparator: '#565F89',
-    },
+      dimSeparator: '#565F89'
+    }
   },
   {
     name: 'Nord',
@@ -118,8 +118,8 @@ export const THEMES: Theme[] = [
       surface: '#3B4252',
       dialogSurface: '#272C36',
       thinkingBorder: '#4C566A',
-      dimSeparator: '#616E88',
-    },
+      dimSeparator: '#616E88'
+    }
   },
   {
     name: 'Synthwave',
@@ -135,8 +135,8 @@ export const THEMES: Theme[] = [
       surface: '#171717',
       dialogSurface: '#0D0D0D',
       thinkingBorder: '#404040',
-      dimSeparator: '#525252',
-    },
+      dimSeparator: '#525252'
+    }
   },
   {
     name: 'Midnight Sky',
@@ -152,8 +152,8 @@ export const THEMES: Theme[] = [
       surface: '#141A22',
       dialogSurface: '#0E1319',
       thinkingBorder: '#4A5A6E',
-      dimSeparator: '#607080',
-    },
+      dimSeparator: '#607080'
+    }
   },
   {
     name: 'Neon Nights',
@@ -169,8 +169,8 @@ export const THEMES: Theme[] = [
       surface: '#18122A',
       dialogSurface: '#110C1E',
       thinkingBorder: '#5C4878',
-      dimSeparator: '#745E90',
-    },
+      dimSeparator: '#745E90'
+    }
   },
   {
     name: 'Hacker Terminal',
@@ -186,8 +186,8 @@ export const THEMES: Theme[] = [
       surface: '#131313',
       dialogSurface: '#0A0A0A',
       thinkingBorder: '#2E2E2E',
-      dimSeparator: '#454545',
-    },
+      dimSeparator: '#454545'
+    }
   },
   {
     name: 'One Dark',
@@ -203,8 +203,8 @@ export const THEMES: Theme[] = [
       surface: '#282C34',
       dialogSurface: '#191C21',
       thinkingBorder: '#3E4451',
-      dimSeparator: '#5C6370',
-    },
+      dimSeparator: '#5C6370'
+    }
   },
   {
     name: 'Xcode Midnight',
@@ -220,8 +220,8 @@ export const THEMES: Theme[] = [
       surface: '#2A2A30',
       dialogSurface: '#18181D',
       thinkingBorder: '#3E3E45',
-      dimSeparator: '#57575F',
-    },
+      dimSeparator: '#57575F'
+    }
   },
   {
     name: 'Catpuccin Frappe',
@@ -237,8 +237,8 @@ export const THEMES: Theme[] = [
       surface: '#303446',
       dialogSurface: '#1E2030',
       thinkingBorder: '#51576D',
-      dimSeparator: '#626880',
-    },
+      dimSeparator: '#626880'
+    }
   },
   {
     name: 'Vercel Dark',
@@ -254,8 +254,8 @@ export const THEMES: Theme[] = [
       surface: '#111827',
       dialogSurface: '#060C18',
       thinkingBorder: '#1F2937',
-      dimSeparator: '#374151',
-    },
+      dimSeparator: '#374151'
+    }
   },
   {
     name: 'Material Ocean',
@@ -271,8 +271,8 @@ export const THEMES: Theme[] = [
       surface: '#1A1C2A',
       dialogSurface: '#090B16',
       thinkingBorder: '#3B3F5C',
-      dimSeparator: '#4B5178',
-    },
+      dimSeparator: '#4B5178'
+    }
   },
   {
     name: 'Dusk',
@@ -288,8 +288,8 @@ export const THEMES: Theme[] = [
       surface: '#1E1726',
       dialogSurface: '#15101C',
       thinkingBorder: '#6B5880',
-      dimSeparator: '#7E6E94',
-    },
+      dimSeparator: '#7E6E94'
+    }
   },
   {
     name: 'Ocean',
@@ -305,8 +305,8 @@ export const THEMES: Theme[] = [
       surface: '#152028',
       dialogSurface: '#0F181F',
       thinkingBorder: '#4A6A7A',
-      dimSeparator: '#5E7888',
-    },
+      dimSeparator: '#5E7888'
+    }
   },
   {
     name: 'Soft Midnight',
@@ -322,8 +322,8 @@ export const THEMES: Theme[] = [
       surface: '#1E293B',
       dialogSurface: '#0C1322',
       thinkingBorder: '#334155',
-      dimSeparator: '#475569',
-    },
+      dimSeparator: '#475569'
+    }
   },
   {
     name: 'Minimal Dark',
@@ -339,8 +339,8 @@ export const THEMES: Theme[] = [
       surface: '#18181B',
       dialogSurface: '#0C0C0F',
       thinkingBorder: '#3F3F46',
-      dimSeparator: '#52525B',
-    },
+      dimSeparator: '#52525B'
+    }
   },
   {
     name: 'Solarized Dark',
@@ -356,8 +356,8 @@ export const THEMES: Theme[] = [
       surface: '#073642',
       dialogSurface: '#00212B',
       thinkingBorder: '#586E75',
-      dimSeparator: '#657B83',
-    },
+      dimSeparator: '#657B83'
+    }
   },
   {
     name: 'Gruvbox Dark',
@@ -373,8 +373,8 @@ export const THEMES: Theme[] = [
       surface: '#3C3836',
       dialogSurface: '#1D2021',
       thinkingBorder: '#504945',
-      dimSeparator: '#665C54',
-    },
+      dimSeparator: '#665C54'
+    }
   },
   {
     name: 'Rosé Pine',
@@ -390,8 +390,8 @@ export const THEMES: Theme[] = [
       surface: '#1F1D2E',
       dialogSurface: '#16141F',
       thinkingBorder: '#26233A',
-      dimSeparator: '#524F67',
-    },
+      dimSeparator: '#524F67'
+    }
   },
   {
     name: 'Rosé Pine Moon',
@@ -407,8 +407,8 @@ export const THEMES: Theme[] = [
       surface: '#2A273F',
       dialogSurface: '#1E1C31',
       thinkingBorder: '#393552',
-      dimSeparator: '#56526E',
-    },
+      dimSeparator: '#56526E'
+    }
   },
   {
     name: 'Kanagawa',
@@ -424,8 +424,8 @@ export const THEMES: Theme[] = [
       surface: '#2A2A37',
       dialogSurface: '#16161D',
       thinkingBorder: '#54546D',
-      dimSeparator: '#727169',
-    },
+      dimSeparator: '#727169'
+    }
   },
   {
     name: 'Everforest Dark',
@@ -441,8 +441,8 @@ export const THEMES: Theme[] = [
       surface: '#343F44',
       dialogSurface: '#272E33',
       thinkingBorder: '#4F585E',
-      dimSeparator: '#859289',
-    },
+      dimSeparator: '#859289'
+    }
   },
   {
     name: 'Ayu Dark',
@@ -458,8 +458,8 @@ export const THEMES: Theme[] = [
       surface: '#11151C',
       dialogSurface: '#080A0F',
       thinkingBorder: '#2D3640',
-      dimSeparator: '#475266',
-    },
+      dimSeparator: '#475266'
+    }
   },
   {
     name: 'Github Dark',
@@ -475,8 +475,8 @@ export const THEMES: Theme[] = [
       surface: '#161B22',
       dialogSurface: '#090D13',
       thinkingBorder: '#30363D',
-      dimSeparator: '#484F58',
-    },
+      dimSeparator: '#484F58'
+    }
   },
   {
     name: 'Palenight',
@@ -492,8 +492,8 @@ export const THEMES: Theme[] = [
       surface: '#383850',
       dialogSurface: '#232738',
       thinkingBorder: '#4E5272',
-      dimSeparator: '#676E95',
-    },
+      dimSeparator: '#676E95'
+    }
   },
   {
     name: 'Vesper',
@@ -509,8 +509,8 @@ export const THEMES: Theme[] = [
       surface: '#1C1C1C',
       dialogSurface: '#0C0C0C',
       thinkingBorder: '#333333',
-      dimSeparator: '#505050',
-    },
+      dimSeparator: '#505050'
+    }
   },
   {
     name: 'Poimandres',
@@ -526,8 +526,8 @@ export const THEMES: Theme[] = [
       surface: '#252B37',
       dialogSurface: '#161922',
       thinkingBorder: '#3B4058',
-      dimSeparator: '#506477',
-    },
+      dimSeparator: '#506477'
+    }
   },
   {
     name: 'Moonlight',
@@ -543,11 +543,11 @@ export const THEMES: Theme[] = [
       surface: '#2B2F44',
       dialogSurface: '#191B28',
       thinkingBorder: '#3E4265',
-      dimSeparator: '#5B5E7A',
-    },
+      dimSeparator: '#5B5E7A'
+    }
   },
   {
-    name: "Vitesse Dark",
+    name: 'Vitesse Dark',
     colors: {
       primary: '#4FC1FF',
       planMode: '#C186E0',
@@ -560,7 +560,7 @@ export const THEMES: Theme[] = [
       surface: '#1E1E1E',
       dialogSurface: '#0E0E0E',
       thinkingBorder: '#333333',
-      dimSeparator: '#555555',
+      dimSeparator: '#555555'
     }
   }
 ];

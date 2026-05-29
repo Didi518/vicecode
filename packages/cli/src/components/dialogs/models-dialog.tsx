@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 
-import { Mode } from '@nightcode/database/enums';
 import type { SupportedChatModelId } from '@nightcode/shared';
 
 import { useDialog } from '../../providers/dialog';
