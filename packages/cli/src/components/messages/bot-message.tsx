@@ -68,12 +68,33 @@ export function BotMessage({ parts, model, mode, durationMs, streaming = false }
     .map((part) => part.text)
     .join('\n\n');
 
-  function handleCopy() {
+  async function handleCopy() {
     try {
-      const copied = renderer.copyToClipboardOSC52(responseText);
+      if (process.platform === 'win32') {
+        const proc = Bun.spawn(
+          [
+            'powershell.exe',
+            '-NoProfile',
+            '-NonInteractive',
+            '-Command',
+            '$ErrorActionPreference = "Stop"; ' +
+              '[Console]::InputEncoding = [System.Text.Encoding]::UTF8; ' +
+              'Set-Clipboard -Value ([Console]::In.ReadToEnd())'
+          ],
+          {
+            stdin: new Blob([responseText]),
+            stdout: 'ignore',
+            stderr: 'ignore'
+          }
+        );
 
-      if (!copied) {
-        throw new Error('Clipboard unavailable');
+        if ((await proc.exited) !== 0) {
+          throw new Error('Clipboard unavailable');
+        }
+      } else {
+        if (!renderer.copyToClipboardOSC52(responseText)) {
+          throw new Error('Clipboard unavailable');
+        }
       }
 
       show({

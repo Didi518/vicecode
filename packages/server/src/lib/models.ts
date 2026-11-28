@@ -3,6 +3,7 @@ import type { LanguageModel } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { google } from '@ai-sdk/google';
 import { anthropic } from '@ai-sdk/anthropic';
+import { openrouter } from '@openrouter/ai-sdk-provider';
 import type { ProviderOptions } from '@ai-sdk/provider-utils';
 
 import {
@@ -16,6 +17,7 @@ type AnthropicModelId = Extract<SupportedChatModel, { provider: 'anthropic' }>['
 type OpenAIModelId = Extract<SupportedChatModel, { provider: 'openai' }>['id'];
 type GoogleModelId = Extract<SupportedChatModel, { provider: 'google' }>['id'];
 type GroqModelId = Extract<SupportedChatModel, { provider: 'groq' }>['id'];
+type OpenRouterModelId = Extract<SupportedChatModel, { provider: 'openrouter' }>['id'];
 
 type ResolvedModel = {
   model: LanguageModel;
@@ -105,6 +107,15 @@ function resolveGroqModel(modelId: GroqModelId): ResolvedModel {
   };
 }
 
+function resolveOpenRouterModel(modelId: OpenRouterModelId): ResolvedModel {
+  return {
+    model: openrouter(modelId),
+    provider: 'openrouter',
+    modelId,
+    providerOptions: {}
+  };
+}
+
 function resolveSupportedChatModel(model: SupportedChatModel): ResolvedModel {
   const provider = model.provider;
 
@@ -120,6 +131,9 @@ function resolveSupportedChatModel(model: SupportedChatModel): ResolvedModel {
 
     case 'groq':
       return resolveGroqModel(model.id);
+
+    case 'openrouter':
+      return resolveOpenRouterModel(model.id);
 
     default:
       return assertUnsupportedProvider(provider);

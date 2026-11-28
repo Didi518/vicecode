@@ -3,7 +3,7 @@ export type ModelPricing = {
   outputUsdPerMillionTokens: number;
 };
 
-export type SupportedProvider = 'anthropic' | 'openai' | 'google' | 'groq';
+export type SupportedProvider = 'anthropic' | 'openai' | 'google' | 'groq' | 'openrouter';
 
 type SupportedChatModelDefinition = {
   id: string;
@@ -79,6 +79,22 @@ export const SUPPORTED_CHAT_MODELS = [
   {
     id: 'openai/gpt-oss-20b',
     provider: 'groq',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
+    id: 'recursive/flint-v1.0:free',
+    provider: 'openrouter',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
+    id: 'google/gemma-4-31b-it:free',
+    provider: 'openrouter',
     pricing: {
       inputUsdPerMillionTokens: 0,
       outputUsdPerMillionTokens: 0
