@@ -14,7 +14,10 @@ import { db } from '@nightcode/database/client';
 import type { Prisma } from '@nightcode/database';
 import { getToolContracts, modeSchema, type ModeType, type ToolContracts } from '@nightcode/shared';
 
+import { logger } from '../lib/logger';
 import { ingestAiUsage } from '../lib/polar';
+import { reportError } from '../lib/monitoring';
+import { getAIErrorMessage } from '../lib/ai-errors';
 import { buildSystemPrompt } from '../system-prompt';
 import { calculateCreditsForUsage } from '../lib/credits';
 import type { AuthenticatedEnv } from '../middlewares/require-auth';
@@ -112,8 +115,34 @@ const app = new Hono<AuthenticatedEnv>().post(
       messages: modelMessages,
       tools,
       providerOptions: resolvedModel.providerOptions,
-      onFinish: (event) => {
+
+      onError({ error }) {
+        logger.error(
+          'AI',
+          `${resolvedModel.provider}/${resolvedModel.modelId} — ${getAIErrorMessage(error)}`
+        );
+      },
+
+      async onFinish(event) {
         completedUsage = event.totalUsage;
+
+        try {
+          const billableUsage = calculateCreditsForUsage({
+            provider: resolvedModel.provider,
+            model: resolvedModel.modelId,
+            usage: event.totalUsage
+          });
+
+          await ingestAiUsage({
+            externalCustomerId: userId,
+            eventId: `chat-usage:${crypto.randomUUID()}`,
+            credits: billableUsage.credits
+          });
+        } catch {
+          logger.error('BILLING', `Échec de la facturation — session ${id}`);
+
+          reportError('Polar usage ingestion failed');
+        }
       }
     });
 
@@ -144,32 +173,9 @@ const app = new Hono<AuthenticatedEnv>().post(
             messages: event.messages as unknown as Prisma.InputJsonValue
           }
         });
-
-        if (!completedUsage) return;
-
-        try {
-          const billableUsage = calculateCreditsForUsage({
-            provider: resolvedModel.provider,
-            model: resolvedModel.modelId,
-            usage: completedUsage
-          });
-
-          await ingestAiUsage({
-            externalCustomerId: userId,
-            eventId: `chat-message:${event.responseMessage.id}-${Date.now()}`,
-            credits: billableUsage.credits
-          });
-        } catch (error) {
-          console.error('Failed to ingest Polar AI usage for chat message:', {
-            error,
-            sessionId: id,
-            messageId: event.responseMessage.id,
-            userId
-          });
-        }
       },
       onError(error) {
-        return error instanceof Error ? error.message : String(error);
+        return getAIErrorMessage(error);
       }
     });
   }

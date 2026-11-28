@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
+import { logger } from './lib/logger';
+import { reportError } from './lib/monitoring';
 import { requireAuth } from './middlewares/require-auth';
 
 import auth from './routes/auth';
@@ -11,7 +13,7 @@ import sessions from './routes/sessions';
 const app = new Hono();
 
 app.onError((error, c) => {
-  if (error instanceof HTTPException) {
+  if (error instanceof HTTPException && error.status < 500) {
     return c.json(
       {
         error: error.message || 'Requête invalide'
@@ -20,7 +22,10 @@ app.onError((error, c) => {
     );
   }
 
-  console.error('Unexpected error:', error);
+  logger.error('SERVER', 'Erreur interne inattendue');
+
+  reportError('Unexpected server error');
+
   return c.json({ error: 'Erreur interne du serveur' }, 500);
 });
 

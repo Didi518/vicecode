@@ -32,7 +32,7 @@ type PromptConfigProviderProps = {
 };
 
 export function PromptConfigProvider({ children }: PromptConfigProviderProps) {
-  const [mode, setMode] = useState<ModeType>(Mode.BUILD);
+  const [mode, setMode] = useState<ModeType>(Mode.PLAN);
   const [model, setModel] = useState<SupportedChatModelId>(DEFAULT_CHAT_MODEL_ID);
 
   const toggleMode = useCallback(() => {

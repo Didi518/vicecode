@@ -3,7 +3,9 @@ import dotenv from 'dotenv';
 import path from 'node:path';
 import { defineConfig, env } from 'prisma/config';
 
-dotenv.config({ path: path.resolve(import.meta.dirname, '../../.env') });
+dotenv.config({
+  path: path.resolve(import.meta.dirname, '../../.env.server')
+});
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
