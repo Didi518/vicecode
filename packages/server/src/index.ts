@@ -12,6 +12,10 @@ import sessions from './routes/sessions';
 
 const app = new Hono();
 
+app.get('/health', (c) => {
+  return c.json({ status: 'ok' });
+});
+
 app.onError((error, c) => {
   if (error instanceof HTTPException && error.status < 500) {
     return c.json(
@@ -42,4 +46,9 @@ const routes = app
 
 export type AppType = typeof routes;
 
-export default { port: 3000, fetch: app.fetch, idleTimeout: 255 };
+export default {
+  port: Number(process.env.PORT ?? 3000),
+  hostname: '0.0.0.0',
+  fetch: app.fetch,
+  idleTimeout: 255
+};
