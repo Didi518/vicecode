@@ -19,7 +19,7 @@ const app = new Hono<AuthenticatedEnv>()
     });
   })
   .get('/success', async (c) =>
-    c.text('Merci pour votre achat ! Vous pouvez fermer cette page et revenir sur Nightcode.')
+    c.text('Merci pour votre achat ! Vous pouvez fermer cette page et revenir sur Vicecode.')
   );
 
 export default app;

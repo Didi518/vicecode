@@ -209,7 +209,7 @@ function BashConfirmation({ command, onAccept, onReject }: BashConfirmationProps
 
   return (
     <box flexDirection="column" gap={1}>
-      <text fg="#EAB308">Nightcode souhaite exécuter une commande.</text>
+      <text fg="#EAB308">Vicecode souhaite exécuter une commande.</text>
 
       <scrollbox height={6} width="100%">
         <text fg="#FFFFFF" wrapMode="word">

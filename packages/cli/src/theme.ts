@@ -562,6 +562,23 @@ export const THEMES: Theme[] = [
       thinkingBorder: '#333333',
       dimSeparator: '#555555'
     }
+  },
+  {
+    name: 'Vice City',
+    colors: {
+      primary: '#FF69B4',
+      planMode: '#2DE2E6',
+      selection: '#C77DFF',
+      thinking: '#C084FC',
+      success: '#5FFFB0',
+      error: '#FF526D',
+      info: '#FFB86B',
+      background: '#100B19',
+      surface: '#21152E',
+      dialogSurface: '#160D22',
+      thinkingBorder: '#513064',
+      dimSeparator: '#80658F'
+    }
   }
 ];
 

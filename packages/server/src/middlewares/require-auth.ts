@@ -23,7 +23,7 @@ export const requireAuth = createMiddleware<AuthenticatedEnv>(async (c, next) =>
     }
 
     if (allowedUserId && auth.userId !== allowedUserId) {
-      return c.json({ error: 'Accès interdit à cette instance Nightcode.' }, 403);
+      return c.json({ error: 'Accès interdit à cette instance Vicecode.' }, 403);
     }
 
     c.set('userId', auth.userId);

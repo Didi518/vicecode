@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import { DEFAULT_THEME, THEMES } from '../../theme';
 import type { ThemeColors, Theme } from '../../theme';
 
-const CONFIG_DIR = join(homedir(), '.nightcode');
+const CONFIG_DIR = join(homedir(), '.vicecode');
 const THEME_PREFERENCES_PATH = join(CONFIG_DIR, 'preferences.json');
 
 type ThemePreferences = {
@@ -27,7 +27,7 @@ function getInitialTheme(): Theme {
 
 function persistTheme(theme: Theme) {
   try {
-    mkdirSync(CONFIG_DIR, { recursive: true });
+    mkdirSync(CONFIG_DIR, { recursive: true, mode: 0o700 });
     writeFileSync(
       THEME_PREFERENCES_PATH,
       JSON.stringify({ themeName: theme.name } satisfies ThemePreferences, null, 2),

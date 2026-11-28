@@ -1,8 +1,8 @@
-# Nightcode
+# ViceCode
 
 <div align="center">
 
-![Nightcode](https://img.shields.io/badge/Nightcode-AI%20Powered%20Terminal%20Coding%20Assistant-7c3aed?style=for-the-badge&logo=terminal&logoColor=white)
+![ViceCode](https://img.shields.io/badge/ViceCode-AI%20Powered%20Terminal%20Coding%20Assistant-7c3aed?style=for-the-badge&logo=terminal&logoColor=white)
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bun](https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
@@ -23,13 +23,13 @@
 
 ## 🌟 Overview
 
-Nightcode is a full-stack TypeScript coding assistant built with Bun, React 19 and OpenTUI. It lets developers explore codebases, discuss implementation strategies, edit files and run approved shell commands directly from an interactive terminal interface.
+ViceCode is a full-stack TypeScript coding assistant built with Bun, React 19 and OpenTUI. It lets developers explore codebases, discuss implementation strategies, edit files and run approved shell commands directly from an interactive terminal interface.
 
-Designed from the outset to support multiple AI providers, Nightcode separates model selection and AI orchestration from the terminal UI and local tool execution. New providers can be integrated without rewriting the interface or the underlying tool contracts.
+Designed from the outset to support multiple AI providers, ViceCode separates model selection and AI orchestration from the terminal UI and local tool execution. New providers can be integrated without rewriting the interface or the underlying tool contracts.
 
-The API can run remotely while the CLI operates on the developer's local workspace. This makes Nightcode usable from different projects without running a separate backend for each one.
+The API can run remotely while the CLI operates on the developer's local workspace. This makes ViceCode usable from different projects without running a separate backend for each one.
 
-> **Project status:** Nightcode is a personal developer tool and portfolio project. Its hosted API is restricted to the owner's Clerk account, and Polar billing runs in sandbox mode. It is not a public commercial service.
+> **Project status:** ViceCode is a personal developer tool and portfolio project. Its hosted API is restricted to the owner's Clerk account, and Polar billing runs in sandbox mode. It is not a public commercial service.
 
 ## ✨ Key Features
 
@@ -41,16 +41,16 @@ The API can run remotely while the CLI operates on the developer's local workspa
 - **Persistent sessions:** Create, retrieve and resume conversations stored in PostgreSQL.
 - **Themes & clipboard:** Select terminal color themes and copy assistant responses as raw text/Markdown, excluding reasoning and tool results.
 - **Authentication & billing:** Browser-based Clerk OAuth with PKCE, credit balance checks and token-based usage metering through Polar Sandbox.
-- **External workspace support:** Launch Nightcode from another repository while preserving the current working directory.
+- **External workspace support:** Launch ViceCode from another repository while preserving the current working directory.
 - **Error handling & monitoring:** User-friendly provider errors, structured server logs and Sentry error reporting.
 
 ## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    CLI["Nightcode CLI<br/>React 19 · OpenTUI · Bun"]
+    CLI["ViceCode CLI<br/>React 19 · OpenTUI · Bun"]
     LOCAL["Local workspace<br/>Files & shell"]
-    API["Nightcode API<br/>Hono · Bun · Render"]
+    API["ViceCode API<br/>Hono · Bun · Render"]
     AI["AI SDK<br/>Anthropic · OpenAI · Google · Groq · OpenRouter"]
     DB["Neon PostgreSQL<br/>Prisma"]
     AUTH["Clerk OAuth"]
@@ -68,6 +68,8 @@ flowchart LR
 ```
 
 ### Monorepo structure
+
+ViceCode is the application name; the repository and internal `@nightcode/*` workspace identifiers retain their original names.
 
 ```text
 nightcode/
@@ -118,7 +120,7 @@ The server orchestrates the model but does not directly run commands against the
 
 The shared catalogue drives both the model selector and server-side provider resolution. Model-specific options, including thinking and reasoning settings, are configured on the server.
 
-**Default model:** `gemini-3.5-flash-lite`, selected for its observed balance of response speed, tool use, quality and free-tier availability in Nightcode's interactive workflows.
+**Default model:** `gemini-3.5-flash-lite`, selected for its observed balance of response speed, tool use, quality and free-tier availability in ViceCode's interactive workflows.
 
 | Provider   | Model ID                              | Configured input / output (USD per 1M tokens) |
 | ---------- | ------------------------------------- | --------------------------------------------: |
@@ -136,7 +138,7 @@ The shared catalogue drives both the model selector and server-side provider res
 | OpenRouter | `recursive/flint-v1.0:free`           |                                       $0 / $0 |
 | OpenRouter | `google/gemma-4-31b-it:free`          |                                       $0 / $0 |
 
-These values are Nightcode's configured metering rates, not a live provider price list. Zero-priced entries are intended for free-tier use; availability, limits and actual provider charges depend on the API account and service terms. A configured model is not necessarily available or equally capable of every agentic task.
+These values are ViceCode's configured metering rates, not a live provider price list. Zero-priced entries are intended for free-tier use; availability, limits and actual provider charges depend on the API account and service terms. A configured model is not necessarily available or equally capable of every agentic task.
 
 ## 🛠️ Execution Modes & Local Tools
 
@@ -191,7 +193,7 @@ Type `/` in the prompt to open the command palette. Command names are listed as 
 | `/deconnexion` | Sign out locally.                      |
 | `/upgrade`     | Open the sandbox credit purchase flow. |
 | `/usage`       | Open the billing portal.               |
-| `/quitter`     | Exit Nightcode.                        |
+| `/quitter`     | Exit ViceCode.                         |
 
 Completed assistant messages include a **Copy** action. On Windows, the application uses the native PowerShell clipboard command; other platforms use the terminal's OSC 52 clipboard support, where available.
 
@@ -211,14 +213,14 @@ Completed assistant messages include a **Copy** action. On Windows, the applicat
 
 - Git and [Bun](https://bun.sh/) — version **1.3.14** is the tested runtime.
 - A compatible interactive terminal. PowerShell or Windows Terminal is recommended on Windows.
-- Bash and GNU grep for the corresponding local tools. On Windows, install Git for Windows; Nightcode searches the PATH and common Git installation directories.
+- Bash and GNU grep for the corresponding local tools. On Windows, install Git for Windows; ViceCode searches the PATH and common Git installation directories.
 - For a self-hosted API: a PostgreSQL database, a Clerk application with a public OAuth client, a Polar sandbox configuration and API credentials for the models you intend to use. Sentry is optional.
 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Didi518/nightcode.git
-cd nightcode
+git clone https://github.com/Didi518/vicecode.git
+cd vicecode
 bun install --frozen-lockfile
 ```
 
@@ -287,7 +289,7 @@ bunx --no-install prisma db push
 cd ../..
 ```
 
-Do not use schema synchronization blindly against an existing production database. The hosted Nightcode database is already initialized.
+Do not use schema synchronization blindly against an existing production database. The hosted ViceCode database is already initialized.
 
 ### 4. Run locally
 
@@ -307,11 +309,11 @@ Use `/connexion` to sign in, then create a session and select a model. If the cr
 
 For a hosted API, set `API_URL` in the client `.env` to that server's URL and use the matching OAuth configuration. Only the CLI needs to run locally; `dev:server` is not required.
 
-## 🏃 Launching Nightcode from Another Project
+## 🏃 Launching ViceCode from Another Project
 
-Nightcode operates on the directory from which it is launched. The launcher must preserve that working directory, rather than changing into Nightcode's own repository.
+ViceCode operates on the directory from which it is launched. The launcher must preserve that working directory, rather than changing into ViceCode's own repository.
 
-Assuming Nightcode and the target project are sibling directories:
+Assuming ViceCode and the target project are sibling directories:
 
 ### PowerShell (recommended on Windows)
 
@@ -327,7 +329,7 @@ cd ../my-project
 bash ../nightcode/nightcode.sh
 ```
 
-For other layouts, replace the relative paths with the absolute path to the Nightcode installation. The `.sh` launcher resolves its own directory, loads the client environment and invokes the CLI without changing the caller's working directory.
+For other layouts, replace the relative paths with the absolute path to the ViceCode installation. The `.sh` launcher resolves its own directory, loads the client environment and invokes the CLI without changing the caller's working directory.
 
 ### External Git Bash on Windows
 

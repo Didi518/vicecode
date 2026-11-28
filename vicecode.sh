@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# Nightcode CLI launcher
-# Requires Bun and a running Nightcode API server.
+# Vicecode CLI launcher
+# Requires Bun and a running Vicecode API server.
 # Preserves the caller's working directory.
 # Supports Linux, macOS and Git Bash on Windows.
 
@@ -28,9 +28,9 @@ if ! command -v bun >/dev/null 2>&1; then
 fi
 
 if [ ! -f "$CLI_ABS_PATH" ] || [ ! -f "$ENV_FILE" ]; then
-  echo "Error: Nightcode CLI entry point or .env file missing." >&2
+  echo "Error: Vicecode CLI entry point or .env file missing." >&2
   exit 1
 fi
 
-# Launch Nightcode without changing the working directory.
+# Launch Vicecode without changing the working directory.
 exec bun --env-file="$ENV_FILE" "$CLI_ABS_PATH" "$@"
