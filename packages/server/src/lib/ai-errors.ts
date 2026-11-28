@@ -1,6 +1,40 @@
-import { APICallError } from 'ai';
+import { APICallError, RetryError } from 'ai';
 
 export function getAIErrorMessage(error: unknown): string {
+  if (RetryError.isInstance(error)) {
+    return getAIErrorMessage(error.lastError);
+  }
+
+  if (error !== null && typeof error === 'object' && 'error' in error) {
+    const details = error.error;
+
+    if (details !== null && typeof details === 'object') {
+      const code = 'code' in details ? details.code : undefined;
+      const type = 'type' in details ? details.type : undefined;
+
+      if (
+        code === 'credit_balance_exhausted' ||
+        code === 'insufficient_quota' ||
+        type === 'insufficient_quota'
+      ) {
+        return 'Solde ou quota du fournisseur IA insuffisant.';
+      }
+    }
+  }
+
+  if (error instanceof Error) {
+    const message = error.message.toLowerCase();
+
+    if (
+      message.includes('insufficient_quota') ||
+      message.includes('exceeded your current quota') ||
+      message.includes('credit balance') ||
+      message.includes('billing_hard_limit')
+    ) {
+      return 'Solde ou quota du fournisseur IA insuffisant.';
+    }
+  }
+
   if (APICallError.isInstance(error)) {
     const message = error.message.toLowerCase();
 

@@ -126,6 +126,14 @@ const app = new Hono<AuthenticatedEnv>().post(
       async onFinish(event) {
         completedUsage = event.totalUsage;
 
+        const { inputTokens, outputTokens } = event.totalUsage;
+
+        if (inputTokens == null || outputTokens == null) {
+          logger.warn('BILLING', 'Statistiques de consommation indisponibles');
+
+          return;
+        }
+
         try {
           const billableUsage = calculateCreditsForUsage({
             provider: resolvedModel.provider,
