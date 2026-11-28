@@ -69,6 +69,22 @@ export const SUPPORTED_CHAT_MODELS = [
     }
   },
   {
+    id: 'gemini-3.5-flash-lite',
+    provider: 'google',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
+    id: 'gemini-3.8-flash',
+    provider: 'google',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
     id: 'openai/gpt-oss-120b',
     provider: 'groq',
     pricing: {

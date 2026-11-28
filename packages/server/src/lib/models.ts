@@ -84,7 +84,7 @@ function resolveGoogleModel(modelId: GoogleModelId): ResolvedModel {
     providerOptions: {
       google: {
         thinkingConfig: {
-          thinkingLevel: 'medium',
+          thinkingLevel: 'low',
           includeThoughts: true
         }
       }
