@@ -1,5 +1,6 @@
 import type { LanguageModel } from 'ai';
 import { openai } from '@ai-sdk/openai';
+import { google } from '@ai-sdk/google';
 import { anthropic } from '@ai-sdk/anthropic';
 import type { ProviderOptions } from '@ai-sdk/provider-utils';
 
@@ -12,6 +13,7 @@ import {
 
 type AnthropicModelId = Extract<SupportedChatModel, { provider: 'anthropic' }>['id'];
 type OpenAIModelId = Extract<SupportedChatModel, { provider: 'openai' }>['id'];
+type GoogleModelId = Extract<SupportedChatModel, { provider: 'google' }>['id'];
 
 type ResolvedModel = {
   model: LanguageModel;
@@ -70,14 +72,35 @@ function resolveOpenAIModel(modelId: OpenAIModelId): ResolvedModel {
   };
 }
 
+function resolveGoogleModel(modelId: GoogleModelId): ResolvedModel {
+  return {
+    model: google(modelId),
+    provider: 'google',
+    modelId,
+    providerOptions: {
+      google: {
+        thinkingConfig: {
+          thinkingLevel: 'medium',
+          includeThoughts: true
+        }
+      }
+    }
+  };
+}
+
 function resolveSupportedChatModel(model: SupportedChatModel): ResolvedModel {
   const provider = model.provider;
 
   switch (provider) {
     case 'anthropic':
       return resolveAnthropicModel(model.id);
+
     case 'openai':
       return resolveOpenAIModel(model.id);
+
+    case 'google':
+      return resolveGoogleModel(model.id);
+
     default:
       return assertUnsupportedProvider(provider);
   }
