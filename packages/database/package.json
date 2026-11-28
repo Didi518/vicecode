@@ -7,7 +7,7 @@
     "./client": "./src/client.ts"
   },
   "scripts": {
-    "db:generate": "bunx prisma generate"
+    "db:generate": "bunx --no-install prisma generate"
   },
   "devDependencies": {
     "@types/node": "^25.9.1",
