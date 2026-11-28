@@ -1,4 +1,4 @@
-import { lstatSync } from 'node:fs';
+import { existsSync, lstatSync } from 'node:fs';
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
@@ -19,6 +19,29 @@ const PROTECTED_NAMES = new Set([
   'id_rsa',
   'id_ed25519'
 ]);
+
+function resolveExecutable(name: 'grep' | 'bash'): string {
+  const executable = Bun.which(name);
+
+  if (executable) return executable;
+
+  if (process.platform === 'win32') {
+    const candidates = [
+      join(process.env.ProgramFiles ?? 'C:\\Program Files', 'Git', 'usr', 'bin', `${name}.exe`),
+      join(process.env.LOCALAPPDATA ?? '', 'Programs', 'Git', 'usr', 'bin', `${name}.exe`)
+    ];
+
+    for (const candidate of candidates) {
+      if (isAbsolute(candidate) && existsSync(candidate)) {
+        return candidate;
+      }
+    }
+  }
+
+  throw new Error(
+    `Exécutable "${name}" introuvable. ` + 'Installez Git Bash ou ajoutez-le au PATH.'
+  );
+}
 
 function isProtectedPath(path: string): boolean {
   return path.split(sep).some((part) => {
@@ -227,7 +250,7 @@ export async function executeLocalTool(
       const searchBatch = async (files: string[]) => {
         const proc = Bun.spawn(
           [
-            'grep',
+            resolveExecutable('grep'),
             '-nH',
             '-I',
             '--color=never',
@@ -336,7 +359,7 @@ export async function executeLocalTool(
         throw new Error("Exécution Bash refusée par l'utilisateur");
       }
 
-      const proc = Bun.spawn(['bash', '-c', command], {
+      const proc = Bun.spawn([resolveExecutable('bash'), '-c', command], {
         cwd: resolveInsideCwd('.').resolved,
         stdout: 'pipe',
         stderr: 'pipe',

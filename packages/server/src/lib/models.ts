@@ -1,3 +1,4 @@
+import { groq } from '@ai-sdk/groq';
 import type { LanguageModel } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { google } from '@ai-sdk/google';
@@ -14,6 +15,7 @@ import {
 type AnthropicModelId = Extract<SupportedChatModel, { provider: 'anthropic' }>['id'];
 type OpenAIModelId = Extract<SupportedChatModel, { provider: 'openai' }>['id'];
 type GoogleModelId = Extract<SupportedChatModel, { provider: 'google' }>['id'];
+type GroqModelId = Extract<SupportedChatModel, { provider: 'groq' }>['id'];
 
 type ResolvedModel = {
   model: LanguageModel;
@@ -88,6 +90,21 @@ function resolveGoogleModel(modelId: GoogleModelId): ResolvedModel {
   };
 }
 
+function resolveGroqModel(modelId: GroqModelId): ResolvedModel {
+  return {
+    model: groq(modelId),
+    provider: 'groq',
+    modelId,
+    providerOptions: {
+      groq: {
+        reasoningEffort: 'medium',
+        reasoningFormat: 'parsed',
+        parallelToolCalls: false
+      }
+    }
+  };
+}
+
 function resolveSupportedChatModel(model: SupportedChatModel): ResolvedModel {
   const provider = model.provider;
 
@@ -100,6 +117,9 @@ function resolveSupportedChatModel(model: SupportedChatModel): ResolvedModel {
 
     case 'google':
       return resolveGoogleModel(model.id);
+
+    case 'groq':
+      return resolveGroqModel(model.id);
 
     default:
       return assertUnsupportedProvider(provider);

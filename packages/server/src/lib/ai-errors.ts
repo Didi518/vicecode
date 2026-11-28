@@ -51,6 +51,9 @@ export function getAIErrorMessage(error: unknown): string {
       case 403:
         return 'Authentification auprès du fournisseur IA impossible.';
 
+      case 413:
+        return 'Requête trop volumineuse pour ce fournisseur IA. Ouvrez une nouvelle session ou réduisez le contexte.';
+
       case 429:
         return 'Limite de requêtes atteinte. Réessayez ultérieurement.';
 

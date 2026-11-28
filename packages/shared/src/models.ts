@@ -3,7 +3,7 @@ export type ModelPricing = {
   outputUsdPerMillionTokens: number;
 };
 
-export type SupportedProvider = 'anthropic' | 'openai' | 'google';
+export type SupportedProvider = 'anthropic' | 'openai' | 'google' | 'groq';
 
 type SupportedChatModelDefinition = {
   id: string;
@@ -63,6 +63,22 @@ export const SUPPORTED_CHAT_MODELS = [
   {
     id: 'gemini-3.1-flash-lite',
     provider: 'google',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
+    id: 'openai/gpt-oss-120b',
+    provider: 'groq',
+    pricing: {
+      inputUsdPerMillionTokens: 0,
+      outputUsdPerMillionTokens: 0
+    }
+  },
+  {
+    id: 'openai/gpt-oss-20b',
+    provider: 'groq',
     pricing: {
       inputUsdPerMillionTokens: 0,
       outputUsdPerMillionTokens: 0

@@ -4,6 +4,8 @@ import { TextAttributes } from '@opentui/core';
 import { Mode, type ModeType } from '@nightcode/shared';
 
 import { EmptyBorder } from '../border';
+import { useRenderer } from '@opentui/react';
+import { useToast } from '../../providers/toast';
 import { useTheme } from '../../providers/theme';
 import type { Message } from '../../hooks/use-chat';
 
@@ -57,7 +59,34 @@ function groupConsecutiveParts(parts: ClientMessagePart[]): PartGroup[] {
 }
 
 export function BotMessage({ parts, model, mode, durationMs, streaming = false }: Props) {
+  const { show } = useToast();
   const { colors } = useTheme();
+  const renderer = useRenderer();
+
+  const responseText = parts
+    .filter((part) => part.type === 'text')
+    .map((part) => part.text)
+    .join('\n\n');
+
+  function handleCopy() {
+    try {
+      const copied = renderer.copyToClipboardOSC52(responseText);
+
+      if (!copied) {
+        throw new Error('Clipboard unavailable');
+      }
+
+      show({
+        message: 'Response copied to clipboard.',
+        variant: 'success'
+      });
+    } catch {
+      show({
+        message: 'Unable to copy response.',
+        variant: 'error'
+      });
+    }
+  }
 
   return (
     <box width="100%" alignItems="center">
@@ -117,23 +146,35 @@ export function BotMessage({ parts, model, mode, durationMs, streaming = false }
         </box>
       ))}
       <box paddingX={3} paddingY={1} gap={1} width="100%">
-        <box flexDirection="row" gap={2}>
-          <text fg={mode === Mode.PLAN ? colors.planMode : colors.primary}>◉</text>
-          <box flexDirection="row" gap={1}>
-            <text>{mode === Mode.PLAN ? 'Plan' : 'Build'}</text>
-            <text attributes={TextAttributes.DIM} fg={colors.dimSeparator}>
-              ›
-            </text>
-            <text attributes={TextAttributes.DIM}>{model}</text>
-            {durationMs != null && (
-              <>
-                <text attributes={TextAttributes.DIM} fg={colors.dimSeparator}>
-                  ›
-                </text>
-                <text attributes={TextAttributes.DIM}>{prettyMs(durationMs)}</text>
-              </>
-            )}
+        <box flexDirection="row" alignItems="center" justifyContent="space-between" width="100%">
+          <box flexDirection="row" gap={2} alignItems="center">
+            <text fg={mode === Mode.PLAN ? colors.planMode : colors.primary}>◉</text>
+
+            <box flexDirection="row" gap={1}>
+              <text>{mode === Mode.PLAN ? 'Plan' : 'Build'}</text>
+
+              <text attributes={TextAttributes.DIM} fg={colors.dimSeparator}>
+                ›
+              </text>
+
+              <text attributes={TextAttributes.DIM}>{model}</text>
+
+              {durationMs != null && (
+                <>
+                  <text attributes={TextAttributes.DIM} fg={colors.dimSeparator}>
+                    ›
+                  </text>
+                  <text attributes={TextAttributes.DIM}>{prettyMs(durationMs)}</text>
+                </>
+              )}
+            </box>
           </box>
+
+          {!streaming && responseText.trim() && (
+            <text fg={colors.info} onMouseDown={handleCopy}>
+              [ Copy ]
+            </text>
+          )}
         </box>
       </box>
     </box>
